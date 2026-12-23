@@ -1,15 +1,13 @@
 services:
-  # Backend FastAPI Service
+  # Backend FastAPI Service (Dockerized for Tesseract OCR support)
   - type: web
     name: margdarshak-backend
-    env: python
+    env: docker
     rootDir: backend
+    dockerfilePath: ./Dockerfile
     plan: free
-    buildCommand: pip install -r requirements.txt && python -m spacy download en_core_web_sm && python -m nltk.downloader punkt punkt_tab stopwords wordnet averaged_perceptron_tagger && python -m chatbot.download_model
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.9
       - key: ADZUNA_APP_ID
         sync: false
       - key: ADZUNA_APP_KEY
